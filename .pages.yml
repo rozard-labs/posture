@@ -1,0 +1,173 @@
+media:
+  input: fonder/media/image
+  output: /media/image
+  extensions: [jpg, jpeg, png, webp, gif, svg]
+
+content:
+  # Halaman utama & halaman statis level atas
+  - name: site_pages
+    label: Site Pages
+    path: marker
+    type: collection
+    view:
+      fields: [title, draft]
+      primary: title
+      sort: [title]
+    exclude:
+      - "_index.md"
+      - "course/**"
+      - "events/**"
+      - "history/**"
+      - "latest/**"
+      - "packs/**"
+      - "release/**"
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: body
+        label: Content
+        type: rich-text
+
+  # Rilis distro berbasis chapter (rolling release)
+  - name: release_chapters
+    label: Release Chapters
+    path: marker/release
+    type: collection
+    view:
+      fields: [title, chapter, date, draft]
+      primary: title
+      sort: [chapter, title]
+    exclude:
+      - "_index.md"
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: chapter
+        label: Chapter
+        type: number
+        required: true
+      - name: date
+        label: Date
+        type: date
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: body
+        label: Content
+        type: rich-text
+
+  # Berita / pembaruan terbaru
+  - name: latest_news
+    label: Latest News
+    path: marker/latest
+    type: collection
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+    exclude:
+      - "**/_index.md"
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: body
+        label: Content
+        type: rich-text
+
+  # Events & sertifikat/peserta
+  - name: events
+    label: Events
+    path: marker/events
+    type: collection
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+    exclude:
+      - "**/_index.md"
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: body
+        label: Content
+        type: rich-text
+
+  # Course, sesi, modul, training, dan assignee
+  - name: courses
+    label: Courses
+    path: marker/course
+    type: collection
+    view:
+      fields: [title, draft]
+      primary: title
+      sort: [title]
+    exclude:
+      - "**/_index.md"
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: body
+        label: Content
+        type: rich-text
+
+  # Dokumentasi paket (hanya docs/*.md di bawah auxiler, based, corest)
+  - name: pack_docs
+    label: Package Docs
+    path: marker/packs
+    type: collection
+    view:
+      fields: [title, draft]
+      primary: title
+      sort: [title]
+    include:
+      - "auxiler/*/*/docs/*.md"
+      - "based/*/*/docs/*.md"
+      - "corest/*/*/docs/*.md"
+    exclude:
+      - "**/_index.md"
+      - "**/man/**"
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: body
+        label: Content
+        type: rich-text
